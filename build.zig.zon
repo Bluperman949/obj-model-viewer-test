@@ -1,0 +1,29 @@
+.{
+  .name = .obj_model_viewer,
+  .version = "0.0.0",
+  .minimum_zig_version = "0.14.0",
+  .fingerprint = 0x9ad6acc9e2cead94,
+  .dependencies = .{
+    .zglfw = .{
+      .url = "https://github.com/IridescenceTech/zglfw/archive/master.tar.gz",
+      .hash = "zglfw-0.1.0-BghZXabUAACfsXVTPWvmy44XLsc-wux2G9w8Mbp523pJ",
+    },
+    .zigglgen = .{
+      .url = "https://github.com/castholm/zigglgen/archive/master/zigglgen.tar.gz",
+      .hash = "zigglgen-0.4.0-bmyqLV6PLwAt0VCiGVgz6kZ448zaiTix2Z8MXEEuN4Vi",
+    },
+    .zm = .{
+      .url = "git+https://github.com/griush/zm#b5d70485dfc78baa9251a06a844d860fd00e9bcf",
+      .hash = "zm-0.4.0-cLX-WdndAACqPRGqhCAsd65iTajgaVVwrXhoLUQFKTOt",
+    },
+    .nfdzig = .{
+      .url = "https://github.com/fabioarnold/nfd-zig/archive/master.tar.gz",
+      .hash = "nfdzig-0.1.0-11fxvN6IBgD5rvvfjrw1wPqibMsbUJ-h2ZcGR6FOEvrm",
+    },
+  },
+  .paths = .{
+    "build.zig",
+    "build.zig.zon",
+    "src",
+  },
+}
