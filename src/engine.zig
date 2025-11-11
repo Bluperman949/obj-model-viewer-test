@@ -185,7 +185,7 @@ fn handleInput() void {
   zoom = std.math.clamp(zoom, 1, 20);
 }
 
-pub fn update() void {
+pub fn update(render: fn () void) void {
   glfw.pollEvents();
   handleInput();
 
@@ -202,17 +202,15 @@ pub fn update() void {
   gl.UniformMatrix4fv(mat_view_loc, 1, gl.TRUE, @ptrCast(&mat_view));
   gl.UniformMatrix4fv(mat_proj_loc, 1, gl.TRUE, @ptrCast(&mat_proj));
 
-  var i: usize = 0;
-  while (i < meshes.items.len) : (i += 1) {
-    drawMesh(i, zm.Mat4f.identity());
-  }
+  render();
 
   glfw.swapBuffers(window);
 }
 
-fn drawMesh(id: usize, mat_model: zm.Mat4f) void {
+pub fn drawMesh(id: usize, pos: zm.Vec3f) void {
   const mesh = meshes.items[id];
 
+  const mat_model = zm.Mat4f.translationVec3(pos);
   gl.UniformMatrix4fv(mat_model_loc, 1, gl.TRUE, @ptrCast(&mat_model));
 
   gl.BindVertexArray(mesh.handles.vao);
