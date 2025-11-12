@@ -38,6 +38,13 @@ pub fn build(b: *std.Build) !void {
   const zm_mod = zm.module("zm");
   exe_mod.addImport("zm", zm_mod);
 
+  // file picker
+  const nfd = b.dependency("nfdzig", .{
+    .target = target, .optimize = optimize,
+  });
+  const nfd_mod = nfd.module("nfd");
+  exe_mod.addImport("nfd", nfd_mod);
+
   // yippee
   b.installArtifact(exe);
 

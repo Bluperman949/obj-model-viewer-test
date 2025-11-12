@@ -28,7 +28,7 @@ pub fn init(vertices: []const Vertex, indices: []const Index, uses_quads: bool) 
   };
 }
 
-pub fn fromObjFile(comptime path_str: []const u8) !@This() {
+pub fn fromObjFile(path_str: []const u8) !@This() {
   const file = try std.fs.cwd().openFile(path_str, .{ .mode = .read_only });
   defer file.close();
   const reader = file.reader();
