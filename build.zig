@@ -16,7 +16,7 @@ pub fn build(b: *std.Build) !void {
   });
 
   // glfw bindings
-  exe_mod.linkSystemLibrary("GLFW3", .{});
+  exe_mod.linkSystemLibrary("glfw", .{});
   const zglfw = b.dependency("zglfw", .{
     .target = target, .optimize = optimize,
   });

@@ -48,7 +48,8 @@ const MeshGLHandles = packed struct {
 
 const RegisteredMesh = struct {
   handles: MeshGLHandles,
-  data: Mesh,
+  len: c_int,
+  uses_quads: bool,
 
   pub fn deinit(self: *RegisteredMesh) void {
     const handles_ptr = self.handles.toArrayPtr();
@@ -82,7 +83,11 @@ pub fn registerMesh(mesh: Mesh) !usize {
   gl.BindBuffer(gl.ELEMENT_ARRAY_BUFFER, 0);
 
   const reg_id: usize = meshes.items.len;
-  try meshes.append(RegisteredMesh{ .handles = handles, .data = mesh });
+  try meshes.append(RegisteredMesh{
+    .handles = handles,
+    .len = @intCast(mesh.indices.len),
+    .uses_quads = mesh.uses_quads
+  });
 
   return reg_id;
 }
@@ -217,7 +222,7 @@ pub fn drawMesh(id: usize, pos: zm.Vec3f) void {
   defer gl.BindVertexArray(0);
 
   gl.DrawElements(
-    if (mesh.data.uses_quads) gl.QUADS else gl.TRIANGLES,
-    @intCast(mesh.data.indices.len), gl.UNSIGNED_SHORT, 0
+    if (mesh.uses_quads) gl.QUADS else gl.TRIANGLES,
+    mesh.len, gl.UNSIGNED_SHORT, 0
   );
 }
